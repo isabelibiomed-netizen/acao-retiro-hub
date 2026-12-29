@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ação Retiro HUB</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f6f0e7;
+  color: #563b32;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+  background: #fffaf3;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px #00000012;
+}
+
+h1 {
+  text-align: center;
+  color: #743c42;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.info div {
+  background: #f0e4d8;
+  padding: 14px 5px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.info strong {
+  display: block;
+  font-size: 19px;
+  color: #743c42;
+  margin-bottom: 5px;
+}
+
+h2 {
+  color: #743c42;
+  font-size: 20px;
+  margin-top: 25px;
+}
+
+.prizes {
+  padding-left: 22px;
+  line-height: 1.9;
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+}
+
+.number {
+  padding: 9px 2px;
+  border: 1px solid #cbb7a8;
+  background: #fffaf3;
+  color: #563b32;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.number.selected {
+  background: #743c42;
+  color: white;
+}
+
+.number.sold {
+  background: #d5cec7;
+  color: #777;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.legend {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.available { background: #fffaf3; border: 1px solid #cbb7a8; }
+.chosen { background: #743c42; }
+.unavailable { background: #d5cec7; }
+
+#status {
+  font-size: 13px;
+  text-align: center;
+  margin: 15px 0;
+}
+
+.total {
+  background: #f0e4d8;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+button.action {
+  width: 100%;
+  border: none;
+  border-radius: 9px;
+  padding: 14px;
+  margin-top: 12px;
+  background: #743c42;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button.action.secondary {
+  background: #806b5d;
+}
+
+.pix {
+  text-align: center;
+  background: #f0e4d8;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  margin-top: 25px;
+  color: #806b5d;
+}
+
+@media (max-width: 500px) {
+  body { padding: 10px; }
+  .container { padding: 16px; }
+  .numbers { grid-template-columns: repeat(5, 1fr); }
+  .info strong { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>AÇÃO RETIRO HUB</h1>
+<p class="subtitle">Uma ação solidária para ajudar nos custos do nosso retiro!</p>
+
+<div class="info">
+  <div><strong>R$ 10,00</strong>Por número</div>
+  <div><strong>250</strong>Números</div>
+  <div><strong>20/01/2027</strong>Sorteio</div>
+</div>
+
+<h2>🎁 Prêmios</h2>
+<ol class="prizes">
+  <li>Air fryer</li>
+  <li>Escova rotativa</li>
+  <li>Secador</li>
+  <li>Vale-sobrancelhas</li>
+  <li>Vale-combustível de R$ 100,00</li>
+  <li>1 sessão de terapia</li>
+  <li>1 criado-mudo</li>
+  <li>2 pacotes de espetinhos + 1 refrigerante</li>
+</ol>
+
+<h2>Escolha seus números</h2>
+
+<div class="legend">
+  <span><i class="dot available"></i> Disponível</span>
+  <span><i class="dot chosen"></i> Selecionado</span>
+  <span><i class="dot unavailable"></i> Vendido</span>
+</div>
+
+<p id="status">Carregando números...</p>
+<div class="numbers" id="numbers"></div>
+
+<div class="total" id="total">
+  0 números selecionados — Total: R$ 0,00
+</div>
+
+<button class="action" onclick="sendWhatsApp()">
+  Reservar pelo WhatsApp
+</button>
+
+<div class="pix">
+  <strong>Chave Pix:</strong>
+  <p id="pixKey">selo.efesios@gmail.com</p>
+  <button class="action secondary" onclick="copyPix()">
+    Copiar chave Pix
+  </button>
+  <p>O pagamento deve ser confirmado pelo responsável para que o número seja marcado como vendido.</p>
+</div>
+
+<footer>
+  Obrigado por contribuir com o Retiro HUB! ❤️
+</footer>
+
+</div>
+
+<script>
+const phone = '5519971519967';
+const pixKey = 'selo.efesios@gmail.com';
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbxfRo7v_4ceE-lCL8hLtg5LIjFf_KMS8xEVHM3r1Xn5mnBtoIs_OGGve5aoF8H09Q/exec';
+
+const selected = new Set();
+let sold = new Set();
+
+function draw() {
+  const area = document.getElementById('numbers');
+  area.innerHTML = '';
+
+  for (let i = 1; i <= 250; i++) {
+    const n = String(i).padStart(3, '0');
+    const btn = document.createElement('button');
+
+    btn.textContent = n;
+    btn.className = 'number';
+
+    if (sold.has(n)) {
+      btn.classList.add('sold');
+      btn.disabled = true;
+    } else if (selected.has(n)) {
+      btn.classList.add('selected');
+    }
+
+    btn.onclick = () => {
+      if (selected.has(n)) {
+        selected.delete(n);
+      } else {
+        selected.add(n);
+      }
+      draw();
+      update();
+    };
+
+    area.appendChild(btn);
+  }
+}
+
+function update() {
+  const qtd = selected.size;
+  const valor = qtd * 10;
+
+  document.getElementById('total').textContent =
+    qtd + ' números selecionados — Total: R$ ' +
+    valor.toFixed(2).replace('.', ',');
+}
+
+function receberNumeros(numbers) {
+  sold = new Set(numbers.map(n => String(n).padStart(3, '0')));
+  document.getElementById('status').textContent =
+    'Números vendidos atualizados!';
+  draw();
+  update();
+}
+
+function erroAoCarregar() {
+  document.getElementById('status').textContent =
+    'Não foi possível carregar os números vendidos. Atualize a página.';
+  draw();
+  update();
+}
+
+function sendWhatsApp() {
+  if (selected.size === 0) {
+    alert('Selecione pelo menos um número.');
+    return;
+  }
+
+  const lista = [...selected].sort();
+
+  const mensagem =
+    'Olá! Gostaria de reservar os números ' +
+    lista.join(', ') +
+    ' da Ação Retiro HUB. Total: R$ ' +
+    (lista.length * 10).toFixed(2).replace('.', ',') +
+    '. Gostaria de confirmar a disponibilidade.';
+
+  window.open(
+    'https://wa.me/' + phone + '?text=' +
+    encodeURIComponent(mensagem),
+    '_blank'
+  );
+}
+
+function copyPix() {
+  navigator.clipboard.writeText(pixKey)
+    .then(() => alert('Chave Pix copiada!'))
+    .catch(() => alert('Chave Pix: ' + pixKey));
+}
+
+draw();
+update();
+
+const script = document.createElement('script');
+script.src = API_URL + '?callback=receberNumeros';
+script.onerror = erroAoCarregar;
+document.body.appendChild(script);
+</script>
+
+</body>
+</html>
