@@ -294,8 +294,15 @@ function receberNumeros(numbers) {
 }
 
 function erroAoCarregar() {
+  sold = new Set(
+    Array.from({ length: 250 }, (_, i) =>
+      String(i + 1).padStart(3, '0')
+    )
+  );
+
   document.getElementById('status').textContent =
-    'Não foi possível carregar os números vendidos. Atualize a página.';
+    'Consulta indisponível. Os números estão temporariamente bloqueados. Tente novamente mais tarde.';
+
   draw();
   update();
 }
